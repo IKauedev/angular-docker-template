@@ -1,0 +1,27 @@
+# Dependências e artefatos de build (serão gerados dentro do container)
+node_modules
+dist
+
+# Controle de versão e configs de editor/IDE
+.git
+.gitignore
+.github
+.vscode
+.editorconfig
+.idea
+
+# Angular
+.angular
+
+# Logs
+npm-debug.log
+yarn-error.log
+*.log
+
+# Documentação e metadados do repositório (não são necessários na imagem)
+README.md
+LICENSE
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db

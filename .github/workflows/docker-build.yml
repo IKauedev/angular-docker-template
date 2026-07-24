@@ -1,0 +1,33 @@
+# Pipeline de CI que valida se a imagem Docker do template builda com
+# sucesso a cada push/PR para a branch "main". Não faz push da imagem para
+# nenhum registro — o objetivo aqui é apenas garantir que o Dockerfile
+# continua funcional.
+name: Build Docker Image
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Build Docker Image
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build da imagem Docker (apenas validação, sem push)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false
+          tags: angular-docker-template:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

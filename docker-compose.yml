@@ -1,0 +1,44 @@
+# Compose de referência para rodar o template localmente com
+# `docker compose up --build`.
+#
+# Caso sua aplicação Angular precise consumir uma API/backend própria,
+# adicione um novo serviço aqui (ex.: "api"), coloque ambos na mesma
+# `network` customizada (ex.: uma rede "app-net" com driver "bridge") e
+# aponte a URL da API usada pelo Angular (via environment.ts ou variável de
+# build) para o nome do serviço da API dentro da rede Docker (ex.:
+# http://api:3000). Não é necessário para este template mínimo, que serve
+# apenas os arquivos estáticos via Nginx.
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: angular-docker-template:local
+    container_name: angular-docker-template
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:80/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+# Exemplo (comentado) de como ficaria com uma API própria na mesma rede:
+#
+#   api:
+#     build: ./api
+#     container_name: angular-docker-template-api
+#     networks:
+#       - app-net
+#
+#   app:
+#     ...
+#     networks:
+#       - app-net
+#
+# networks:
+#   app-net:
+#     driver: bridge
